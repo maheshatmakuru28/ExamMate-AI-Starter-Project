@@ -1,1 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Practice Quiz | ExamMate AI{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <p class="eyebrow">QUICK PRACTICE</p>
+  <h1>Test your knowledge</h1>
+  <p>Answer these sample computer science questions and check your score.</p>
+</div>
 
+<form class="panel quiz-panel" method="post">
+  <label>Your name (optional)
+    <input name="student" placeholder="Enter your name">
+  </label>
+
+  {% for q in questions %}
+  {% set question_index = loop.index0 %}
+  <fieldset>
+    <legend>{{ loop.index }}. {{ q.question }}</legend>
+    {% for option in q.options %}
+    <label class="option">
+      <input type="radio" name="q{{ question_index }}" value="{{ option }}" required>
+      {{ option }}
+    </label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+
+  <button class="button">Submit quiz</button>
+</form>
+{% endblock %}
