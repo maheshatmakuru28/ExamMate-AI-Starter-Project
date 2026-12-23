@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Question Papers | ExamMate AI{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">PAPER LIBRARY</p><h1>Previous question papers</h1><p>Find papers uploaded by your class or project team.</p></div>
+<form class="searchbar" method="get">
+  <input name="subject" placeholder="Search subject (e.g. DBMS)" value="{{ subject }}">
+  <input name="year" placeholder="Year (e.g. 2025)" value="{{ year }}">
+  <button class="button">Search</button>
+  <a class="button secondary" href="{{ url_for('papers') }}">Clear</a>
+</form>
+<div class="paper-list">
+{% for paper in papers %}
+  <div class="paper-row"><div><strong>{{ paper.title }}</strong><small>{{ paper.subject }} · Semester {{ paper.semester }} · {{ paper.year }}</small></div><a href="{{ url_for('download', paper_id=paper.id) }}">Download PDF ↓</a></div>
+{% else %}
+  <div class="empty"><div>📂</div><h3>No papers found</h3><p>Try another search or upload a PDF paper.</p><a class="button" href="{{ url_for('upload') }}">Upload a paper</a></div>
+{% endfor %}
+</div>
+{% endblock %}
