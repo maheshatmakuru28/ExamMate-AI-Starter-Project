@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}ExamMate AI | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">YOUR SMART STUDY COMPANION</p>
+    <h1>Prepare smarter.<br><span>Perform better.</span></h1>
+    <p class="hero-copy">Find previous question papers, practise concepts and organise your exam preparation in one place.</p>
+    <div class="actions">
+      <a class="button" href="{{ url_for('papers') }}">Explore papers</a>
+      <a class="button secondary" href="{{ url_for('quiz') }}">Start a quiz</a>
+    </div>
+  </div>
+  <div class="hero-art"><div class="orbit">✦</div><div class="book">📚</div><div class="spark">✧</div><div class="mini-card">Study • Practise • Improve</div></div>
+</section>
+<section class="stats">
+  <div class="stat"><strong>{{ paper_count }}</strong><span>Question papers</span></div>
+  <div class="stat"><strong>24/7</strong><span>Study access</span></div>
+  <div class="stat"><strong>4</strong><span>Sample quiz questions</span></div>
+</section>
+<section class="section-head"><div><p class="eyebrow">GET STARTED</p><h2>Everything you need to study</h2></div></section>
+<div class="feature-grid">
+  <a class="feature" href="{{ url_for('papers') }}"><div class="feature-icon">📄</div><h3>Previous papers</h3><p>Search question papers by subject and year.</p><span>Explore papers →</span></a>
+  <a class="feature" href="{{ url_for('quiz') }}"><div class="feature-icon">🧠</div><h3>Practice quiz</h3><p>Test your knowledge with a quick practice quiz.</p><span>Start practising →</span></a>
+  <a class="feature" href="{{ url_for('assistant') }}"><div class="feature-icon">✨</div><h3>Study assistant</h3><p>Enter a topic and get a structured study prompt.</p><span>Open assistant →</span></a>
+</div>
+<section class="recent">
+  <div class="section-head"><h2>Recently added papers</h2><a href="{{ url_for('papers') }}">View all →</a></div>
+  {% if papers %}
+    {% for paper in papers %}
+    <div class="paper-row"><div><strong>{{ paper.title }}</strong><small>{{ paper.subject }} · Semester {{ paper.semester }} · {{ paper.year }}</small></div><a href="{{ url_for('download', paper_id=paper.id) }}">Download PDF</a></div>
+    {% endfor %}
+  {% else %}<p class="muted">No papers uploaded yet. Add your first question paper.</p>{% endif %}
+</section>
+{% endblock %}
